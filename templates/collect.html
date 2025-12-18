@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Data Collection{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-5">Twitter Data Collection</h1>
+        <p class="lead">Manage and monitor tweet collection</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Collection Control</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Stock Symbols to Track</label>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        {% for stock in stocks %}
+                        <div class="form-check">
+                            <input class="form-check-input ticker-checkbox" type="checkbox" value="{{ stock }}" id="ticker-{{ stock }}" checked>
+                            <label class="form-check-label" for="ticker-{{ stock }}">
+                                {{ stock }}
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button class="btn btn-success" id="start-collection">
+                        <i class="bi bi-play-fill"></i> Start Collection
+                    </button>
+                    <button class="btn btn-danger" id="stop-collection" disabled>
+                        <i class="bi bi-stop-fill"></i> Stop Collection
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Status:</strong> 
+                    <span id="collection-status" class="badge bg-secondary">Idle</span>
+                </div>
+                <div class="mb-3">
+                    <strong>Progress:</strong>
+                    <div class="progress mt-2">
+                        <div class="progress-bar" id="progress-bar" role="progressbar" style="width: 0%">0%</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <strong>Tweets Collected:</strong> 
+                    <span id="tweets-collected">0</span>
+                </div>
+                <div>
+                    <strong>Last Run:</strong> 
+                    <small id="last-run" class="text-muted">Never</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Collection Log</h5>
+            </div>
+            <div class="card-body">
+                <div id="collection-log" class="bg-dark text-light p-3" style="height: 300px; overflow-y: auto; font-family: monospace; font-size: 0.9rem;">
+                    <div class="text-muted">Collection log will appear here...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/collect.js') }}"></script>
+{% endblock %}

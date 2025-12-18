@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Sentiment Analysis{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-5">Detailed Sentiment Analysis</h1>
+        <p class="lead">Explore sentiment analysis for individual stocks</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Select Stock</h5>
+                <select class="form-select form-select-lg" id="ticker-select">
+                    {% for stock in stocks %}
+                    <option value="{{ stock }}">{{ stock }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Sentiment Summary</h5>
+                <div class="row">
+                    <div class="col-4 text-center">
+                        <div class="h4 text-success" id="positive-pct">0%</div>
+                        <small>Positive</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="h4 text-muted" id="neutral-pct">0%</div>
+                        <small>Neutral</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="h4 text-danger" id="negative-pct">0%</div>
+                        <small>Negative</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Sentiment Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="sentimentDistChart" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Tweets</h5>
+                <button class="btn btn-sm btn-primary" id="refresh-tweets">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+            <div class="card-body">
+                <div id="tweets-container">
+                    <p class="text-muted text-center">Select a stock and click refresh to load tweets</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/sentiment.js') }}"></script>
+{% endblock %}

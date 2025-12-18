@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Twitter Financial Sentiment Analysis{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-5">Sentiment Dashboard</h1>
+        <p class="lead">Real-time sentiment analysis for major stock symbols</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-cloud-check"></i> AWS Status</h5>
+                <p class="card-text">
+                    {% if aws_available %}
+                    <span class="badge bg-success">Connected</span>
+                    {% else %}
+                    <span class="badge bg-warning">Not Configured</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-twitter"></i> Twitter API</h5>
+                <p class="card-text">
+                    {% if twitter_available %}
+                    <span class="badge bg-success">Connected</span>
+                    {% else %}
+                    <span class="badge bg-warning">Not Configured</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-graph-up"></i> Last Update</h5>
+                <p class="card-text" id="last-update">Never</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h3>Stock Sentiment Overview</h3>
+    </div>
+</div>
+
+<div class="row" id="sentiment-cards">
+    {% for stock in stocks %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card stock-card" data-ticker="{{ stock }}">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">${{ stock }}</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-3">
+                    <div class="text-center">
+                        <div class="h2 mb-0 sentiment-score" data-ticker="{{ stock }}">--</div>
+                        <small class="text-muted">Sentiment Score</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="h3 mb-0 stock-price" data-ticker="{{ stock }}">$--</div>
+                        <small class="text-muted">Stock Price</small>
+                    </div>
+                </div>
+                
+                <div class="sentiment-breakdown mb-2">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="text-success"><i class="bi bi-arrow-up-circle"></i> Positive</span>
+                        <span class="positive-count" data-ticker="{{ stock }}">0</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="text-muted"><i class="bi bi-dash-circle"></i> Neutral</span>
+                        <span class="neutral-count" data-ticker="{{ stock }}">0</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-danger"><i class="bi bi-arrow-down-circle"></i> Negative</span>
+                        <span class="negative-count" data-ticker="{{ stock }}">0</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-sm btn-outline-primary w-100 mt-2 refresh-btn" data-ticker="{{ stock }}">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-graph-up"></i> Sentiment vs Stock Price Comparison
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="ticker-select" class="form-label">Select Stock:</label>
+                    <select id="ticker-select" class="form-select">
+                        {% for stock in stocks %}
+                        <option value="{{ stock }}">{{ stock }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div style="position: relative; height: 400px;">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
